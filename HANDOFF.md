@@ -6,9 +6,11 @@ This folder is a **fresh rebuild** of Alden's World, meant to eventually replace
 
 | Thing | Path | Notes |
 |---|---|---|
-| v2 working copy | `ALDEN/08_site/aldensworld-v2/` (this folder) | Own git repo. No remote yet. |
+| v2 working copy (iteration) | `ALDEN/08_site/aldensworld-v2/` (this folder — root files) | Own git repo. No remote yet. **Iterate on the root `index.html` and `style.css`.** |
+| **Locked baseline (frozen)** | `ALDEN/08_site/aldensworld-v2/baseline/` | Snapshot of the locked landing (commit `b44ffec`). **Do not edit.** Also tagged `baseline-locked` in git — `git checkout baseline-locked -- index.html style.css` restores the root to baseline if needed. |
 | v1 site | `ALDEN/08_site/aldensworld.github.io/` | Live at https://aldensworld.github.io/. Don't modify from v2 sessions. |
 | Running project log | `ALDEN/alden-quant-finance-context.md` | Both v1 and v2 arcs are logged there. |
+| v2 design context | `ALDEN/08_site/aldensworld-v2/alden-v2-site.md` | Locked baseline spec + decisions + open threads. Primary reference for v2 work. |
 
 ## Borrowing from v1
 
