@@ -1,0 +1,122 @@
+:root {
+  --bg: #fafaf7;
+  --ink: #1a1a1a;
+  --mute: #6f6f6f;
+  --line: #00000014;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+}
+
+.crumb {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--mute);
+}
+.crumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.crumb a:hover { color: var(--ink); }
+.crumb .sep { margin-left: 0.35em; opacity: 0.6; }
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0 48px;
+}
+footer + .rule { margin: 48px 0 0; }
+
+header { margin: 0; }
+h1 {
+  font-family: "Source Serif 4", Charter, Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.sub {
+  font-style: italic;
+  color: var(--mute);
+  margin: 10px 0 0;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.intro { margin: 48px 0 48px; }
+.intro p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.idx { margin: 0; }
+.idx ul { list-style: none; margin: 0; padding: 0; }
+.idx li { margin: 0 0 14px; }
+.idx li:last-child { margin-bottom: 0; }
+.idx a {
+  display: grid;
+  grid-template-columns: 1.6em 6em 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+  color: inherit;
+  text-decoration: none;
+  padding: 2px 0;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.idx a:hover { opacity: 1; }
+.idx .em { color: var(--mute); }
+.idx .t {
+  font-weight: 600;
+  font-size: 16px;
+}
+.idx a:hover .t {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.idx .d {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .idx a { grid-template-columns: 5em 1fr; column-gap: 10px; }
+  .idx .em { display: none; }
+}
+
+footer { margin: 0; }
+.meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--mute);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
