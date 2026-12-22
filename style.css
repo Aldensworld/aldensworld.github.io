@@ -228,9 +228,10 @@ footer { margin: 0; }
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0;
-  color: var(--mute);
+  color: var(--ink);
   margin: 0;
 }
+.meta .ver { color: var(--mute); margin-left: 1.4em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
