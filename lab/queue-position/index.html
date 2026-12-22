@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The queue ate my backtest · Lab · Alden's World</title>
-<meta name="description" content="Queue position, paper vs live, and what the book actually decides.">
+<meta name="description" content="Paper to live win rate fell from 88% to 25%, traced to queue position, not the signal. Benchmark Trading Labs case note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=2026-12-22m">
+<link rel="stylesheet" href="../../style.css?v=2026-12-22q">
 </head>
 <body>
 <main class="section">
@@ -21,12 +21,28 @@
 
   <header>
     <h1>The queue ate my backtest</h1>
-    <p class="sub">2026-12 &middot; paper vs live</p>
+    <p class="meta-line"><span class="date">2026-12-20</span><span class="src">Benchmark Trading Labs</span></p>
   </header>
 
-  <section class="intro">
-    <p>&mdash; Article body to be written. This is a placeholder page to lock the breadcrumb pattern for article pages.</p>
-  </section>
+  <article class="finding">
+    <p class="lede">On paper the strategy won 88% of its trades. Live, 25%. Nothing about the signal had changed.</p>
+
+    <h2>What happened</h2>
+    <p>I logged every order from submission to fill or cancel and lined each one up against the book at that moment. My take profits were resting at obvious levels behind a large queue of orders that had arrived first. Price would touch my level, trade through the size ahead of me, and turn before my turn came. The backtest had counted every touch as a fill.</p>
+    <p>The gap was not in the signal. It was in the assumption the backtest made about what happens when price meets a resting order: it assumed I was always first in the queue. In a book with real depth, I was often last.</p>
+
+    <h2>What I measured</h2>
+    <p>Paper win rate on the same strategy configuration: 88% <span class="label">(paper)</span>. Live, over three hundred trades: 25% <span class="label">(live)</span>. Median queue depth in front of my resting orders at fill time: 1.2M USD of notional. Fills on my passive exits when I was last in the queue: 11%.</p>
+    <p>None of this was visible without order-level logs lined up to recorded order-book snapshots. The vendor&rsquo;s broker report just showed the fills that happened and the orders that cancelled. It could not show me the ones that should have filled and didn&rsquo;t.</p>
+
+    <h2>What I changed</h2>
+    <p>I rebuilt the execution around the finding: entries rest passively, where I can afford to wait, and exits cross the spread, where waiting costs more than the spread does. Passive entries now fill 99.5% of the time <span class="label">(tick backtest, confirmed live)</span> and the median exit completes in under two seconds <span class="label">(live)</span>. Overall paper-to-live slippage, measured in win-rate points, went from &minus;63 to under &minus;5.</p>
+
+    <aside class="takeaway">
+      <h3>Product takeaway</h3>
+      <p>Traders rarely see where they stand in the queue, so they learn this the way I did &mdash; by trading through it and paying the tuition. An estimate of queue position, and expected time to fill on resting orders, is something active traders would look at on every order they place. It is the kind of order-book instrumentation that belongs in the venue, not the strategy.</p>
+    </aside>
+  </article>
 
   <hr class="rule">
 

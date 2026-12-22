@@ -114,6 +114,63 @@ h1 {
 /* section-page wider max-width */
 main.section { max-width: 800px; }
 
+/* article/finding page */
+.meta-line {
+  font-family: var(--mono);
+  font-size: 16px;
+  margin: 14px 0 0;
+  letter-spacing: 0;
+}
+.meta-line .date { color: var(--mute); }
+.meta-line .src { color: var(--ink); margin-left: 1.4em; }
+.finding { margin: 32px 0 48px; max-width: 42em; }
+.finding .lede {
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 32px;
+}
+.finding p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+.finding h2 {
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 40px 0 14px;
+  line-height: 1.25;
+}
+.finding .label {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.finding .takeaway {
+  border-left: 3px solid var(--link);
+  padding: 4px 0 4px 20px;
+  margin: 40px 0 32px;
+}
+.finding .takeaway h3 {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--link);
+  margin: 0 0 8px;
+}
+.finding .takeaway p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  color: var(--ink);
+}
+
 /* lab notes list — minimal title-only bullets */
 .notes { margin: 32px 0 48px; }
 .notes .list-label {
