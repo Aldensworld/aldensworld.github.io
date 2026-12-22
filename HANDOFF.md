@@ -7,10 +7,24 @@ This folder is a **fresh rebuild** of Alden's World, meant to eventually replace
 | Thing | Path | Notes |
 |---|---|---|
 | v2 working copy (iteration) | `ALDEN/08_site/aldensworld-v2/` (this folder — root files) | Own git repo. No remote yet. **Iterate on the root `index.html` and `style.css`.** |
-| **Locked baseline (frozen)** | `ALDEN/08_site/aldensworld-v2/baseline/` | Snapshot of the locked landing (commit `b44ffec`). **Do not edit.** Also tagged `baseline-locked` in git — `git checkout baseline-locked -- index.html style.css` restores the root to baseline if needed. |
+| Landing (home) | `index.html` + `style.css` | Current v2 landing. |
+| Lab section index | `lab/index.html` | Amjad-minimal findings list. Inherits `../style.css`. |
+| Article template | `lab/queue-position/index.html` | First full findings paper. Locked article pattern for all future findings. |
+| **Locked baseline (frozen)** | `baseline/` | Snapshot of the locked first-pass landing (commit `b44ffec`). **Do not edit.** Also tagged `baseline-locked` in git — `git checkout baseline-locked -- index.html style.css` restores the root to baseline if needed. |
+| Legacy scratch | `_review/brand/` | Early brand-marks footer comparison (kept per earlier decision). Historical reference only — predates several design locks. |
 | v1 site | `ALDEN/08_site/aldensworld.github.io/` | Live at https://aldensworld.github.io/. Don't modify from v2 sessions. |
 | Running project log | `ALDEN/alden-quant-finance-context.md` | Both v1 and v2 arcs are logged there. |
-| v2 design context | `ALDEN/08_site/aldensworld-v2/alden-v2-site.md` | Locked baseline spec + decisions + open threads. Primary reference for v2 work. |
+| v2 design context | `ALDEN/08_site/aldensworld-v2/alden-v2-site.md` | **Primary reference for v2 work.** Locked baseline spec + full decisions log + open threads. Read first. |
+
+## Git state (restore points)
+
+| Tag | Commit | What it is |
+|---|---|---|
+| `baseline-locked` | `b44ffec` | First-pass landing (narrow 600px, locked type system) |
+| `landing-v2.1` | `baf73f5` | Landing + Netscape blue + hashtag prefix + footer |
+| `landing-lab-v2.2` | `3293420` | Lab page + sitewide slash+split breadcrumb |
+
+Current `HEAD` on `main` = `49ef3a9` (as of 2026-12-22 pause). Articles shipped since v2.2 tag: queue-position template + versioning.
 
 ## Borrowing from v1
 

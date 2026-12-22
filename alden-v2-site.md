@@ -6,6 +6,43 @@ Started: 2026-12-22.
 
 ---
 
+## Session paused — 2026-12-22 (resume here)
+
+**What exists on v2 now:**
+- `/` landing — hero + intro prose + 4-row index + full footer
+- `/lab/` section index — "Lab Findings:" bulleted list, 3 placeholder findings
+- `/lab/queue-position/` article — **first full findings paper**, locks the article template
+- Shared `style.css`, no JS yet
+- Frozen baseline in `baseline/` + git tag `baseline-locked`
+- Site version in footer: **v2.0.0**
+- Server runs on port 8766 (`cd` to this folder, `python3 -m http.server 8766`)
+
+**Latest commit:** `49ef3a9` ("Footer meta: color-contrast instead of bullet separator")
+**Latest tag:** `landing-lab-v2.2` (`3293420`) — the lab page milestone. Last two commits since that tag are article template + versioning, not yet tagged.
+
+**Immediate next steps when resuming (user hasn't picked one yet):**
+1. **Other section pages** (`/essays/`, `/teaching/`, `/about/`) — each inherits the lab pattern (800px, breadcrumb, intro + Amjad-minimal list or similar).
+2. **More lab findings** (real content for `queue-position`, plus `venue-rejection`, `candle-bias`, others).
+3. **Dark mode** — palette flip via `@media (prefers-color-scheme: dark)` or an explicit toggle. Not implemented.
+4. **Domain purchase** (`aldens.world`) — still an action item (see Action Items section below).
+5. **Hosting setup** — v2 is local-only. When ready, re-visit the three options in HANDOFF.md.
+
+**Design guardrails already locked (don't re-litigate without reason):**
+- Fonts: Source Serif 4 (H1 only) + IBM Plex Sans (body) + IBM Plex Mono (breadcrumb, meta)
+- Palette: warm paper `#fafaf7`, ink `#1a1a1a`, mute `#6f6f6f`, Netscape link `#0000EE`
+- Landing column: 600px; section pages + articles: 800px
+- Breadcrumb: slash `/` separator, two-line max (root on line 1, rest inline on line 2), every segment Netscape blue
+- Home-index row prefix: `#`
+- Footer: disclaimer + vertical text-only social links (no icons) + `Last updated YYYY-MM-DD` (ink) `vX.Y.Z` (mute) shade-contrast metadata
+- Article dateline: `.date` muted + `.src` ink (publication-primary, research-publication grammar)
+- Takeaway callout: Netscape-blue left border, uppercase label, short block
+
+All reasoning in the Decisions log below.
+
+---
+
+---
+
 ## The brief (Alden's words)
 
 > Site v2 is going to be minimal and super clean. A blend between traditional and modernity.
