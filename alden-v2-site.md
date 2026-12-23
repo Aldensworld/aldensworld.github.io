@@ -6,26 +6,28 @@ Started: 2026-12-22.
 
 ---
 
-## Session paused — 2026-12-22 (resume here)
+## v2 is LIVE as of 2026-12-23
 
-**What exists on v2 now:**
-- `/` landing — hero + intro prose + 4-row index + full footer
+**https://aldensworld.github.io/ now serves v2.** v1 was archived to `aldensworld/aldensworld-v1-archive` on GitHub with release `v1-archive-2026-12-23` as an immutable snapshot. v1's daily Substack sync is dark until (and unless) it's ported to v2.
+
+**⚠️ Known broken state:** the landing's `# essays`, `# teaching`, `# about` nav items go to `#` placeholders. Public visitors clicking them see no navigation. Fixing this is the top priority.
+
+**What's on v2 today:**
+- `/` landing — hero + intro + 4-row index + full footer
 - `/lab/` section index — "Lab Findings:" bulleted list, 3 placeholder findings
-- `/lab/queue-position/` article — **first full findings paper**, locks the article template
+- `/lab/queue-position/` article — full findings paper, locks the article template
 - Shared `style.css`, no JS yet
 - Frozen baseline in `baseline/` + git tag `baseline-locked`
 - Site version in footer: **v2.0.0**
-- Server runs on port 8766 (`cd` to this folder, `python3 -m http.server 8766`)
+- Served locally on port 8766 (`cd` to this folder, `python3 -m http.server 8766`)
 
-**Latest commit:** `49ef3a9` ("Footer meta: color-contrast instead of bullet separator")
-**Latest tag:** `landing-lab-v2.2` (`3293420`) — the lab page milestone. Last two commits since that tag are article template + versioning, not yet tagged.
-
-**Immediate next steps when resuming (user hasn't picked one yet):**
-1. **Other section pages** (`/essays/`, `/teaching/`, `/about/`) — each inherits the lab pattern (800px, breadcrumb, intro + Amjad-minimal list or similar).
-2. **More lab findings** (real content for `queue-position`, plus `venue-rejection`, `candle-bias`, others).
-3. **Dark mode** — palette flip via `@media (prefers-color-scheme: dark)` or an explicit toggle. Not implemented.
-4. **Domain purchase** (`aldens.world`) — still an action item (see Action Items section below).
-5. **Hosting setup** — v2 is local-only. When ready, re-visit the three options in HANDOFF.md.
+**Priority next steps (ordered by user impact):**
+1. **Build `/essays/`, `/teaching/`, `/about/`** — these are currently broken for live visitors. Each inherits the lab pattern (800px, slash-split breadcrumb, intro + Amjad-minimal list). Bump to `v2.1.0`.
+2. **Port the daily Substack sync** from v1 (`.github/workflows/essays.yml` + `scripts/fetch_essays.py`) and wire it into `/essays/`. Without this, the essays list goes stale.
+3. **Add real lab findings** (content for `queue-position`, plus `venue-rejection`, `candle-bias`, more). Bump patch per finding.
+4. **Purchase `aldens.world` domain** if still the plan (breadcrumb label currently assumes this). If sticking with `aldensworld.github.io` permanently, decide whether to keep `aldens.world` as a brand label or change the breadcrumb.
+5. **Dark mode** — `@media (prefers-color-scheme: dark)` palette flip. Low priority.
+6. **Clean up `_review/brand/`** — scratch scratchpad pushed to public repo. Delete if you don't need the historical reference.
 
 **Design guardrails already locked (don't re-litigate without reason):**
 - Fonts: Source Serif 4 (H1 only) + IBM Plex Sans (body) + IBM Plex Mono (breadcrumb, meta)

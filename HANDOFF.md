@@ -1,6 +1,8 @@
 # aldensworld v2 — handoff
 
-This folder is a **fresh rebuild** of Alden's World, meant to eventually replace v1 (`../aldensworld.github.io/`). Treated as its own project: own git repo, own local history, and — when published — its own GitHub Pages deploy. **Nothing here touches v1.**
+This folder is the **v2 rebuild** of Alden's World — now **LIVE at https://aldensworld.github.io/** (as of 2026-12-23). v1 has been safely archived to `aldensworld/aldensworld-v1-archive` on GitHub and preserved as an immutable release (`v1-archive-2026-12-23`). The URL `aldensworld.github.io` now serves v2.
+
+**⚠️ v2 is live but incomplete** — the landing's `# essays`, `# teaching`, `# about` nav items point to `#` placeholders. Public visitors clicking them land on the same page. Build those sections next, in priority order.
 
 ## Where things live
 
@@ -12,7 +14,7 @@ This folder is a **fresh rebuild** of Alden's World, meant to eventually replace
 | Article template | `lab/queue-position/index.html` | First full findings paper. Locked article pattern for all future findings. |
 | **Locked baseline (frozen)** | `baseline/` | Snapshot of the locked first-pass landing (commit `b44ffec`). **Do not edit.** Also tagged `baseline-locked` in git — `git checkout baseline-locked -- index.html style.css` restores the root to baseline if needed. |
 | Legacy scratch | `_review/brand/` | Early brand-marks footer comparison (kept per earlier decision). Historical reference only — predates several design locks. |
-| v1 site | `ALDEN/08_site/aldensworld.github.io/` | Live at https://aldensworld.github.io/. Don't modify from v2 sessions. |
+| v1 site (archived) | `ALDEN/08_site/aldensworld.github.io/` (local clone) | **Archived 2026-12-23.** Remote renamed to `aldensworld/aldensworld-v1-archive`. GitHub release `v1-archive-2026-12-23` has an immutable zip snapshot. Do not push changes; v1 is read-only. Essays workflow has been dark since the rename. |
 | Running project log | `ALDEN/alden-quant-finance-context.md` | Both v1 and v2 arcs are logged there. |
 | v2 design context | `ALDEN/08_site/aldensworld-v2/alden-v2-site.md` | **Primary reference for v2 work.** Locked baseline spec + full decisions log + open threads. Read first. |
 
